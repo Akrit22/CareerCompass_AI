@@ -19,7 +19,7 @@ Built using **Python, Streamlit, NLP, MySQL, and Machine Learning**, the platfor
 
 [![Open CareerCompass AI](https://img.shields.io/badge/Launch-CareerCompass%20AI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](YOUR_STREAMLIT_APP_URL)
 
-**Live Demo:** [Open CareerCompass AI](YOUR_STREAMLIT_APP_URL)
+**Live Demo:** [Open CareerCompass AI](https://careercompassai-4tt25opsnkwpba5gz8xciy.streamlit.app/)
 
 ---
 
