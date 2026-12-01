@@ -1,82 +1,241 @@
-# CareerCompass AI — Career Guidance & Skill Gap Analyzer
 
-A Streamlit major-project starter built from the supplied career research spreadsheet (304 rows, 4 columns).
+# 🧭 CareerCompass AI
 
-## Features
-- Career recommendations using TF-IDF + cosine similarity.
-- PDF resume text extraction and keyword-based skill detection.
-- Skill gap comparison for a selected career.
-- Rule-based learning sequence for missing skills.
-- Plotly career and skill analytics.
-- Optional MySQL persistence; SQLite is used by default for local runs.
+### AI-Powered Career Guidance & Skill Gap Analyzer
 
-> Match scores are similarity scores, not hiring probabilities. The supplied research file does not include salary, company, location, or hiring outcomes, so the project does not fabricate those predictions.
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Web_App-FF4B4B?logo=streamlit&logoColor=white)
+![MySQL](https://img.shields.io/badge/Database-MySQL%20%7C%20TiDB-4479A1?logo=mysql&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange)
+![Status](https://img.shields.io/badge/Status-Live-success)
 
-## Run locally
-Recommended: Python 3.11.
+**CareerCompass AI** is an intelligent career guidance platform designed to help students explore suitable career paths, evaluate their technical skills, identify skill gaps, and plan their professional development.
 
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
+Built using **Python, Streamlit, NLP, MySQL, and Machine Learning**, the platform provides career recommendations and personalized learning guidance through an interactive dashboard.
 
-Open the local URL printed by Streamlit.
+---
 
-## Configure MySQL
-Create a database in your MySQL server, then set `DATABASE_URL`.
+## 🚀 Live Application
 
-Linux/macOS:
-```bash
-export DATABASE_URL="mysql+pymysql://username:password@hostname:3306/database_name"
-```
+[![Open CareerCompass AI](https://img.shields.io/badge/Launch-CareerCompass%20AI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](YOUR_STREAMLIT_APP_URL)
 
-Windows PowerShell:
-```powershell
-$env:DATABASE_URL="mysql+pymysql://username:password@hostname:3306/database_name"
-```
+**Live Demo:** [Open CareerCompass AI](YOUR_STREAMLIT_APP_URL)
 
-Then run the app. SQLAlchemy creates the `student_profiles` table automatically. Career research is loaded from `career_research_data.csv` at startup.
+---
 
-For hosted deployment, use a managed MySQL provider and add `DATABASE_URL` as a secret environment variable. Do not commit credentials to GitHub.
+## ✨ Key Features
 
-## Deploy on Render
-1. Push this folder to a GitHub repository.
-2. In Render, create a new **Web Service** from the repository.
-3. Render can use `render.yaml`, or set:
-   - Build command: `pip install -r requirements.txt`
-   - Start command: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
-4. Add `DATABASE_URL` in Render environment variables if using MySQL.
-5. Deploy.
+### 1. 📊 Interactive Dashboard
+- Centralized overview of the platform.
+- Easy navigation between different modules.
+- User-friendly interface for career exploration.
 
-The app can also run on Streamlit Community Cloud. For Streamlit Cloud, add the repository, select `app.py`, and add `DATABASE_URL` under app secrets/environment configuration if MySQL is required. Without it, the app uses SQLite, but hosted local storage may not be persistent across restarts.
+### 2. 🎯 Career Finder
+- Explore career opportunities based on skills and interests.
+- Get AI-assisted career recommendations.
+- View matching careers based on your profile.
 
-## Project structure
-```
-.
+### 3. 📄 Resume Analyzer
+- Upload and analyze PDF resumes.
+- Extract relevant information and skills from resumes.
+- Use extracted information for career and skill analysis.
+
+### 4. 🧠 Skill Gap Analyzer
+- Identify skills required for selected career paths.
+- Compare existing skills with career requirements.
+- Highlight areas where additional learning may be needed.
+
+### 5. 🗺️ Learning Roadmap
+- Get structured learning guidance.
+- Understand which skills to develop.
+- Follow a learning path toward career goals.
+
+### 6. 📈 Career Insights
+- Explore career-related information.
+- Analyze career trends and skill requirements.
+- View interactive visualizations.
+
+### 7. 👤 My Profiles
+- Save and view student profiles.
+- Store student information in the database.
+- Access previously saved profiles.
+
+### 8. ℹ️ About
+- Learn about the project, its purpose, and its technology.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web application |
+| Pandas | Data processing and analysis |
+| NumPy | Numerical operations |
+| Scikit-learn | Machine learning utilities |
+| NLP | Resume text processing and skill extraction |
+| SQLAlchemy | Database connectivity and ORM toolkit |
+| MySQL / TiDB Cloud | Student profile storage |
+| PyMySQL | MySQL database connection |
+| Plotly | Interactive charts and visualizations |
+| PyMuPDF | PDF text extraction |
+| OpenPyXL | Excel file handling |
+
+---
+
+## 🏗️ Project Structure
+
+```text
+CareerCompass_AI/
+│
 ├── app.py
 ├── career_engine.py
 ├── database.py
+│
 ├── career_research_data.csv
+├── source_research.xlsx
+│
 ├── requirements.txt
+├── .gitignore
 ├── render.yaml
 └── README.md
 ```
 
-## Current data fields
-- `serial_no`
-- `course`
-- `job_title`
-- `skill_required`
+*Note: This is an illustrative structure showing the main project files. Additional files may exist in the repository.*
 
-## Future work
-- Add role-based admin login and editable career records.
-- Add synonym-aware skill taxonomy (e.g. JS = JavaScript) and proficiency weighting.
-- Add curated learning-resource links with source verification.
-- Add tests, logging, and a production-grade database migration system.
-- Add OCR for scanned resumes only if needed.
+---
 
-## Academic note
-This project uses the provided spreadsheet as its research dataset. Validate spelling, duplicates, and skill naming before presenting analytical conclusions. Do not interpret a similarity score as a probability of employment.
+## ⚙️ Installation and Setup
+
+Follow these steps to run CareerCompass AI locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd CareerCompass_AI
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure Environment Variables
+
+Create a `.env` file in the project root directory.
+
+Add your database configuration:
+
+```env
+MYSQL_PASSWORD=your_local_mysql_password
+DATABASE_URL=your_database_connection_string
+CAREERCOMPASS_ADMIN_PASSWORD=your_admin_password
+```
+
+Replace the placeholder values with your own credentials.
+
+**Important:** Never upload your `.env` file or expose database credentials on GitHub.
+
+### 6. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+---
+
+## 🗄️ Database Configuration
+
+CareerCompass AI uses a MySQL-compatible database for storing student profile information.
+
+- **Local Development:** MySQL
+- **Cloud Database:** TiDB Cloud
+- **Database Connectivity:** SQLAlchemy and PyMySQL
+
+The database supports student profile storage and retrieval.
+
+---
+
+## ☁️ Deployment
+
+The application is deployed using **Streamlit Community Cloud**.
+
+The deployment workflow includes:
+
+1. Hosting the source code on GitHub.
+2. Connecting the GitHub repository to Streamlit Community Cloud.
+3. Installing project dependencies through `requirements.txt`.
+4. Configuring sensitive credentials through Streamlit Secrets.
+5. Connecting the application to TiDB Cloud.
+
+---
+
+## 🔮 Future Enhancements
+
+Planned improvements include:
+
+- Advanced ATS Resume Analyzer
+- Student Progress Tracker
+- Explainable AI Career Recommendations
+- AI-Based Interview Preparation
+- Career Guidance Chatbot
+- Downloadable Career Analysis Reports
+- Student Login and Authentication System
+
+---
+
+## 🎯 Project Objectives
+
+The main objectives of CareerCompass AI are:
+
+- To simplify career exploration for students.
+- To provide data-driven career recommendations.
+- To identify technical skill gaps.
+- To guide students through structured learning roadmaps.
+- To make career planning more accessible through AI-assisted tools.
+
+---
+
+## 👨‍💻 Developer
+
+**Akrit Pathania**
+
+B.Tech – Computer Science and Engineering (Data Science)
+
+**Project:** CareerCompass AI
+
+---
+
+## 🤝 Contributions
+
+Suggestions, feedback, and contributions are welcome.
+
+If you find this project useful, consider giving the repository a ⭐ on GitHub.
+
+---
+
+## 📜 License
+
+This project is developed for educational and portfolio purposes.
