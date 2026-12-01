@@ -55,7 +55,7 @@ Built using **Python, Streamlit, NLP, MySQL, and Machine Learning**, the platfor
 - Analyze career trends and skill requirements.
 - View interactive visualizations.
 
-### 7. 👤 My Profiles
+### 7. 👤 Profiles
 - Save and view student profiles.
 - Store student information in the database.
 - Access previously saved profiles.
